@@ -6,7 +6,7 @@
 - 多client访问API支持
 - 实时
 
-![zk数据模型](attachment/img/1/kafka-usage.png)
+![kafka典型使用](attachment/img/1/kafka-usage.png)
 
 ###Kafka典型应用
 - 日志集中. 类似于flume
