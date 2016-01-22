@@ -17,7 +17,7 @@
 	- topic: 主题
 	- key: 分区key
 	- message: 消息
-- kafka.producer.ProducerConfig配置, 包括
+- kafka.producer.ProducerConfig,包括如下配置:
 	- metadata.broker.list: broker集合列表. <font color="red">注意域名配置情况下需要配置broker配置文件server.properties的配置项advertised.host.name</font>
 	- serializer.class:消息序列化编码类
 	- request.required.acks: 同步方式(异步,同步还是完全同步. 参看下面说明)
