@@ -59,6 +59,3 @@ bin/kafka-topics.sh --list --zookeeper localhost:2181
 集群镜像用于将复制原有的kafka集群.
 ![kafka-storm](attachment/img/7/kafka-cluster-mirror.png)
 
-
-
-- 
