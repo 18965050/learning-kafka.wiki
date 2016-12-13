@@ -2,6 +2,7 @@
 - 生成者消息API
 - 基于Java的Kafka生产者
 - 自定义消息分区
+
 --------
 
 - producer会将消息发送到leader broker server,发送方式可在配置文件producer.properties中配置:

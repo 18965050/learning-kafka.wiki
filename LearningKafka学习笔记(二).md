@@ -2,7 +2,7 @@
 - topic: topic是消息生成者发送消息的去处. 在Kafka中,topic被进行了分区(*partition*),每个分区都是**有序且不可变(*ordered and immutable*)的消息集合**.每个消息在分区中有个唯一标识符,称为*offset*
 - broker: kafka集群包含一个或多个代理(*broker*). 每个broker中又有一个或多个服务进程.topic是在broker上下文中创建的. (broker的概念类似于JMS规范的broker)
 - zookeeper: zookeeper在kafka中用于协调管理broker和consumer. zk保存协调数据, 比如状态信息,配置,位置信息等等
-- producer: 生成者用于向选定的topic分区发送消息.分区选择可以是轮询的(*round-robin*)或是自定义的
+- producer: 生产者用于向选定的topic分区发送消息.分区选择可以是轮询的(*round-robin*)或是自定义的
 - consumer:消费者用于从topic中接收数据并反馈给生产者
 
 ##single node-single broker cluster
