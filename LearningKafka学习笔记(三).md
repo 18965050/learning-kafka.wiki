@@ -11,7 +11,7 @@
 - Kafka topic会被进行分区. 每个分区对应由一组相同大小的段文件组成的日志文件.每个分区都是有序, 不可变的(消息只能追加). 
 - 当达到配置数量的消息或经过配置的时间,段文件会被刷新到磁盘中,以供消费者进行消费
 - 每个消息都有个唯一标识符,称之为*offset*,来表示消息在分区中的位移
-- 分区不是在不同的broker server上,由一个leader和0个或多个follower组成.leader负责分区的读写请求,follower负责异步从leader同步数据.kafka保存一个动态的ISR(*in-sync replicas*)机制保证follower能追上leader. 如果leader崩溃了,follower就会进行leader选举,直至选出另一个leader.因此,在kafka中,每个broker server都有双重的身份: 可能是某个分区的leader,或是其他分区的follower
+- 分区是在不同的broker server上,由一个leader和0个或多个follower组成.leader负责分区的读写请求,follower负责异步从leader同步数据.kafka保存一个动态的ISR(*in-sync replicas*)机制保证follower能追上leader. 如果leader崩溃了,follower就会进行leader选举,直至选出另一个leader.因此,在kafka中,每个broker server都有双重的身份: 可能是某个分区的leader,或是其他分区的follower
 - 消费者可以组织成消费者组(*consumer group*).消息只能被消费者组中的某个消费者消费. 如果需要多个消费者消费同一个消息, 则它们应该在不同的消费者组中.消费者消费完消息会发送一个响应(*acknowledgement*), 此响应表明此消息之前的所有消息均已消费了
 - broker是无状态的.消息状态被保留在消费者中. broker通过基于时间的SLA(*service level agreement*)消息保留策略来保留消息. 过了这个时间,消息就会在broker中删除
 
@@ -33,7 +33,7 @@
 ![消息压缩配置参数](attachment/img/3/message-compress-config.png)
 
 ##复制
-- kafka中,消息分区策略有producer决定,分区数量在broker配置文件中配置
+- kafka中,消息分区策略由producer决定,分区数量在broker配置文件中配置
 - kafka 消息复制策略保证消息即使在某些broker宕机情况下也不会丢失.
 ![消息复制](attachment/img/3/broker-message-replica.png)
 - 消息复制对于有n个复制的server,可承受n-1个server宕机.复制中某个broker server为leader,其他为follower. follower采用ISR策略保持和leader同步

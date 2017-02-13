@@ -24,6 +24,8 @@ bin/kafka-server-start.sh config/server.properties
 
 	broker配置文件server.properties中有如下配置
 	- broker.id: 每个broker的配置不能相同
+	- host.name: 主机名
+	- advertised.host.name:供外网访问, 可配置为外网能访问的ip
 	- port: server监听端口
 	- log.dir: 逗号分隔列表.用于日志文件存储
 	- num.partitons: 每个topic的分区数
