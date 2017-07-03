@@ -15,7 +15,7 @@
 - 消费者可以组织成消费者组(*consumer group*).消息只能被消费者组中的某个消费者消费. 如果需要多个消费者消费同一个消息, 则它们应该在不同的消费者组中.消费者消费完消息会发送一个响应(*acknowledgement*), 此响应表明此消息之前的所有消息均已消费了
 - broker是无状态的.消息状态被保留在消费者中. broker通过基于时间的SLA(*service level agreement*)消息保留策略来保留消息. 过了这个时间,消息就会在broker中删除
 
-##Kafka设计理念
+## Kafka设计理念
 - topic分区消息保持有序
 - 每个消息都有个有序的(*sequential*)offset,且此offset不会变化
 - 从offset为0开始的读进程(消费者消费),能看到消息写入(生产者推送)的最终顺序
@@ -27,12 +27,12 @@
 - kafka中每个broker都是平等的. 没有master节点的概念
 - 生产者有个配置选项,可配置同步或异步将消费发送到broker上
 
-##消息压缩
+## 消息压缩
 - 在0.7版本中,压缩消息由consumer来解压缩并确定每条消息的offset,在0.8+版本中,broker会先解压缩确定消息offset,再压缩存储,最后由consumer解压缩
 - 消息压缩配置参数如下:
 ![消息压缩配置参数](attachment/img/3/message-compress-config.png)
 
-##复制
+## 复制
 - kafka中,消息分区策略由producer决定,分区数量在broker配置文件中配置
 - kafka 消息复制策略保证消息即使在某些broker宕机情况下也不会丢失.
 ![消息复制](attachment/img/3/broker-message-replica.png)

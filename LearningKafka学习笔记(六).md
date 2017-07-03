@@ -1,4 +1,4 @@
-##kafka结合storm
+## kafka结合storm
 storm流程图:(关于storm更多介绍请查看我的其他文档)
 ![storm-flow](attachment/img/6/storm-flow.png)
 
@@ -8,7 +8,7 @@ storm流程图:(关于storm更多介绍请查看我的其他文档)
 
 ![kafka-storm](attachment/img/6/kafka-storm.png)
 
-##kafka结合hadoop
+## kafka结合hadoop
 hadoop v1版本集群架构(关于hadoop更多介绍请查看我的其他文档)
 ![hadoop cluster v1](attachment/img/6/hadoop-cluster-v1.png)
 

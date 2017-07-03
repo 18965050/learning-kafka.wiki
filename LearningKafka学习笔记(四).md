@@ -11,7 +11,7 @@
 	- queue.buffering.max.messages:生产者缓存消息在自己队列的最大批次条数, 过了这个时间将会批次发送
 	- batch.num.messages: 批次最大数量
 
-##Java Producer API
+## Java Producer API
 - kafka.javaapi.producer.Producer
   ![producer类方法](attachment/img/4/producer-class-method.png)
 - kafka.producer.KeyedMessage, 成员包括
@@ -25,6 +25,6 @@
 - kafka.producer.Partitioner: 分区接口为
 	- public int partition(Object key, int a_numPartitions). 其中key表示分区key, a_numPartitions表示topic总分区数. 返回对应分区
 
-##Producer属性列表
+## Producer属性列表
 ![producer属性列表1](attachment/img/4/producer-prop-list-1.png)
 ![producer属性列表2](attachment/img/4/producer-prop-list-2.png)

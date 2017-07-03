@@ -5,7 +5,7 @@
 
 --------
 
-##Kafka管理工具
+## Kafka管理工具
 - 关闭broker server(这个命令似乎不太好用,会抛出异常.可使用kill -15替代 )
 	```
 	bin/kafka-run-class.sh kafka.admin.ShutdownBroker --zookeeper <zookeeper_host:port/namespace> --broker <brokerID> --num.retries 3 --retry.interval.ms 100
@@ -20,13 +20,13 @@
 	bin/kafka-preferred-replica-election.sh --zookeeper <zookeeper_host:port/namespace> --path-to-json-file topicPartitionList.json
 	```
 
-###添加broker
+### 添加broker
 - 重新分区: kafka-reassignpartitions.sh,其有三种使用模式
 	- generate:将特定topic的所有分区移植到新的broker
 	- execute:根据用户提供的分区文件(*--reassignment-json-file*)进行分区
 	- verify: 确认分区状态
 
-###主题管理
+### 主题管理
 - 创建主题
 ```
 bin/kafka-topics.sh --create --zookeeper localhost:2181chroot --replication-factor 3 --partitions 10 --topic kafkatopic
@@ -56,7 +56,7 @@ bin/kafka-topics.sh --alter --zookeeper localhost:2181/chroot --topic kafkatopic
 bin/kafka-topics.sh --list --zookeeper localhost:2181
 ```
 
-##Kafka集群镜像
+## Kafka集群镜像
 集群镜像用于将复制原有的kafka集群.
 ![kafka-storm](attachment/img/7/kafka-cluster-mirror.png)
 

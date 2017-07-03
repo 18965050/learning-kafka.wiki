@@ -5,8 +5,8 @@
 
 --------
 
-##Consumer API
-###高阶API
+## Consumer API
+### 高阶API
 高阶API使用在不需要处理消息offset的情况下
 consumer属于某个consumer分组,consumer分组名称不能相同.
 
@@ -23,7 +23,7 @@ consumer属于某个consumer分组,consumer分组名称不能相同.
 
 - 一个线程对应于一个topic分区. 因此注意创建的线程数和topic分区数一致
 
-###低阶API
+### 低阶API
 低阶API是无状态的,并提供了broker和consumer更细粒度的通信控制
 使用流程
 - 从存活的broker中找到leader broker
@@ -38,6 +38,6 @@ consumer属于某个consumer分组,consumer分组名称不能相同.
 - kafka.javaapi.OffsetCommitRequest
 - kafka.javaapi.TopicMetadataRequest
 
-##Consumer属性列表
+## Consumer属性列表
 ![consumer属性列表-1](attachment/img/5/consumer-prop-list-1.png)
 ![consumer属性列表-2](attachment/img/5/consumer-prop-list-2.png)
