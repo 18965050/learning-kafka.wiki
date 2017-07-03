@@ -8,7 +8,7 @@
 - producer会将消息发送到leader broker server,发送方式可在配置文件producer.properties中配置:
 	- producer.type: 同步还是异步发送
 	- queue.buffering.max.ms: 生产者缓存消息在自己队列的最大时间, 过了这个时间将会批次发送
-	- queue.buffering.max.messages:生产者缓存消息在自己队列的最大批次条数, 过了这个时间将会批次发送
+	- queue.buffering.max.messages:生产者缓存消息在自己队列的最大批次条数, 过了这个条数将会批次发送
 	- batch.num.messages: 批次最大数量
 
 ## Java Producer API
