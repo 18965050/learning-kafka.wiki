@@ -37,8 +37,8 @@
 - kafka 消息复制策略保证消息即使在某些broker宕机情况下也不会丢失.
 ![消息复制](attachment/img/3/broker-message-replica.png)
 - 消息复制对于有n个复制的server,可承受n-1个server宕机.复制中某个broker server为leader,其他为follower. follower采用ISR策略保持和leader同步
-- kafka支持两种复制方式:
-	- 同步复制: leader收到消息并按顺序通知每一个follower,同时写入到日志文件中. follower收到消息写入日志后,发送ack给leader. 当leader收到所有follower的ack后,发送ack和producer
-	- 异步复制: leader收到消息并写入日志后, 直接发ack给producer,不会等待通知每个follower的ack
+- kafka支持两种复制方式(request.required.acks):
+	- 同步复制(-1): leader收到消息并按顺序通知每一个follower,同时写入到日志文件中. follower收到消息写入日志后,发送ack给leader. 当leader收到所有follower的ack后,发送ack和producer
+	- 异步复制(1): leader收到消息并写入日志后, 直接发ack给producer,不会等待通知每个follower的ack
 - 如果follower宕机, leader会将此follower从ISR中删除. 当此follower恢复后, 此follower会将日志截取到最后一个检查点(*checkpoint*),并从此点开始和leader同步
 - 如果leader宕机, 生产者会重发消息给新当选的leader.新当选的leader应该持有最大的offset
